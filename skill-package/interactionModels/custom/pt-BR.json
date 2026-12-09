@@ -1,0 +1,366 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "invocationName": "modo pesquisa",
+      "intents": [
+        {
+          "name": "PesquisaIntent",
+          "slots": [
+            {
+              "name": "pergunta",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "pesquisar {pergunta}",
+            "pesquisa {pergunta}",
+            "pesquise {pergunta}",
+            "pesquisa sobre {pergunta}",
+            "pesquisar sobre {pergunta}",
+            "procure {pergunta}",
+            "procurar {pergunta}",
+            "procura {pergunta}",
+            "busca {pergunta}",
+            "buscar {pergunta}",
+            "busque {pergunta}",
+            "me diga {pergunta}",
+            "me diz {pergunta}",
+            "me fala {pergunta}",
+            "me conta {pergunta}",
+            "me explica {pergunta}",
+            "explica {pergunta}",
+            "explique {pergunta}",
+            "fala sobre {pergunta}",
+            "fale sobre {pergunta}",
+            "pergunta {pergunta}",
+            "eu quero saber {pergunta}",
+            "quero saber {pergunta}",
+            "queria saber {pergunta}",
+            "eu queria saber {pergunta}",
+            "sabe {pergunta}",
+            "você sabe {pergunta}",
+            "responde {pergunta}",
+            "responda {pergunta}",
+            "e {pergunta}",
+            "e sobre {pergunta}",
+            "mais sobre {pergunta}",
+            "me fale sobre {pergunta}",
+            "resuma {pergunta}",
+            "resumo de {pergunta}",
+            "traduz {pergunta}",
+            "traduza {pergunta}",
+            "calcula {pergunta}",
+            "calcule {pergunta}",
+            "significado de {pergunta}",
+            "define {pergunta}",
+            "defina {pergunta}",
+            "notícias sobre {pergunta}",
+            "notícias de {pergunta}",
+            "me ajuda com {pergunta}",
+            "me dá uma dica de {pergunta}",
+            "sugira {pergunta}",
+            "sugere {pergunta}",
+            "recomende {pergunta}",
+            "recomenda {pergunta}"
+          ]
+        },
+        {
+          "name": "PrefixoQuemIntent",
+          "slots": [
+            {
+              "name": "pergunta",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "quem {pergunta}"
+          ]
+        },
+        {
+          "name": "PrefixoOQueIntent",
+          "slots": [
+            {
+              "name": "pergunta",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "o que {pergunta}"
+          ]
+        },
+        {
+          "name": "PrefixoQueIntent",
+          "slots": [
+            {
+              "name": "pergunta",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "que {pergunta}"
+          ]
+        },
+        {
+          "name": "PrefixoQualIntent",
+          "slots": [
+            {
+              "name": "pergunta",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "qual {pergunta}"
+          ]
+        },
+        {
+          "name": "PrefixoQuaisIntent",
+          "slots": [
+            {
+              "name": "pergunta",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "quais {pergunta}"
+          ]
+        },
+        {
+          "name": "PrefixoComoIntent",
+          "slots": [
+            {
+              "name": "pergunta",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "como {pergunta}"
+          ]
+        },
+        {
+          "name": "PrefixoQuandoIntent",
+          "slots": [
+            {
+              "name": "pergunta",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "quando {pergunta}"
+          ]
+        },
+        {
+          "name": "PrefixoOndeIntent",
+          "slots": [
+            {
+              "name": "pergunta",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "onde {pergunta}"
+          ]
+        },
+        {
+          "name": "PrefixoAondeIntent",
+          "slots": [
+            {
+              "name": "pergunta",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "aonde {pergunta}"
+          ]
+        },
+        {
+          "name": "PrefixoQuantoIntent",
+          "slots": [
+            {
+              "name": "pergunta",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "quanto {pergunta}"
+          ]
+        },
+        {
+          "name": "PrefixoQuantaIntent",
+          "slots": [
+            {
+              "name": "pergunta",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "quanta {pergunta}"
+          ]
+        },
+        {
+          "name": "PrefixoQuantosIntent",
+          "slots": [
+            {
+              "name": "pergunta",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "quantos {pergunta}"
+          ]
+        },
+        {
+          "name": "PrefixoQuantasIntent",
+          "slots": [
+            {
+              "name": "pergunta",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "quantas {pergunta}"
+          ]
+        },
+        {
+          "name": "PrefixoPorQueIntent",
+          "slots": [
+            {
+              "name": "pergunta",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "por que {pergunta}"
+          ]
+        },
+        {
+          "name": "PrefixoPraQueIntent",
+          "slots": [
+            {
+              "name": "pergunta",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "pra que {pergunta}"
+          ]
+        },
+        {
+          "name": "PrefixoSeraQueIntent",
+          "slots": [
+            {
+              "name": "pergunta",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "será que {pergunta}"
+          ]
+        },
+        {
+          "name": "PrefixoEVerdadeIntent",
+          "slots": [
+            {
+              "name": "pergunta",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "é verdade que {pergunta}"
+          ]
+        },
+        {
+          "name": "PrefixoExisteIntent",
+          "slots": [
+            {
+              "name": "pergunta",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "existe {pergunta}"
+          ]
+        },
+        {
+          "name": "PrefixoTemIntent",
+          "slots": [
+            {
+              "name": "pergunta",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "tem {pergunta}"
+          ]
+        },
+        {
+          "name": "PrefixoDaPraIntent",
+          "slots": [
+            {
+              "name": "pergunta",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "dá pra {pergunta}"
+          ]
+        },
+        {
+          "name": "PrefixoPossoIntent",
+          "slots": [
+            {
+              "name": "pergunta",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "posso {pergunta}"
+          ]
+        },
+        {
+          "name": "EncerrarIntent",
+          "samples": [
+            "obrigado",
+            "obrigada",
+            "valeu",
+            "tchau",
+            "só isso",
+            "era só isso",
+            "nada",
+            "já chega",
+            "pode parar",
+            "brigado"
+          ]
+        },
+        {
+          "name": "AMAZON.YesIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NoIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.HelpIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.StopIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.CancelIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NavigateHomeIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.FallbackIntent",
+          "samples": []
+        }
+      ],
+      "types": []
+    }
+  }
+}

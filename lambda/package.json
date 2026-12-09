@@ -1,0 +1,11 @@
+{
+  "name": "modo-pesquisa",
+  "version": "1.0.0",
+  "description": "Skill da Alexa que responde perguntas com IA + pesquisa na web",
+  "main": "index.js",
+  "license": "MIT",
+  "dependencies": {
+    "ask-sdk-core": "^2.14.0",
+    "ask-sdk-model": "^1.86.0"
+  }
+}
