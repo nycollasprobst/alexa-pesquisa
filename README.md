@@ -1,8 +1,8 @@
 # Modo Pesquisa: skill da Alexa com IA
 
-Pergunte qualquer coisa para a Echo, por voz. A pergunta vai para uma pesquisa na internet
-(Tavily) e uma IA (Google Gemini) resume a resposta em português falado.
-Tudo nos planos gratuitos.
+Pergunte qualquer coisa para a Echo, por voz. Quando a pergunta é sobre algo atual, a skill pesquisa na
+internet (Tavily), e uma IA (Google Gemini) responde em português falado.
+Tudo gratuito, hospedado no **Cloudflare Workers** (sem cartão de crédito).
 
 ```
 Você:   Alexa, abrir modo pesquisa
@@ -16,55 +16,62 @@ Você:   Obrigado.
 
 Também funciona numa frase só: **"Alexa, pergunta pro modo pesquisa como funciona a inflação"**.
 
+> Por que Cloudflare? Desde 8/12/2026 a Amazon não permite mais criar skills "Alexa-hosted".
+
 ---
 
-## Configuração (uma vez, uns 15 minutos)
-
-Recomendo fazer pelo **computador**: o site de desenvolvedor da Amazon é ruim no celular.
+## Configuração (uma vez)
 
 ### 1. Pegue as chaves gratuitas
 
-| Serviço | Para quê | Onde | Obrigatória? |
-|---|---|---|---|
-| Google Gemini | A IA que responde | https://aistudio.google.com/apikey → **Create API key** | Sim |
-| Tavily | Pesquisa na internet em tempo real (notícias, resultados, preços) | https://app.tavily.com → crie a conta → copie a chave `tvly-…` | Recomendada |
+| Serviço | Para quê | Onde |
+|---|---|---|
+| Google Gemini (**obrigatória**) | A IA que responde | https://aistudio.google.com/apikey → **Create API key** |
+| Tavily (recomendada) | Pesquisa na internet em tempo real | https://app.tavily.com → crie a conta → copie a chave `tvly-…` |
 
-Sem a Tavily a skill funciona, mas só com o conhecimento da IA, sem notícias do dia.
+### 2. Crie a skill no console da Alexa
 
-### 2. Entre no console de desenvolvedor da Alexa
+Em https://developer.amazon.com/alexa/console/ask (com a **mesma conta Amazon da Echo**):
 
-Acesse https://developer.amazon.com/alexa/console/ask e entre com **a mesma conta Amazon da sua Echo**.
-Na primeira vez ele pede para criar o perfil de desenvolvedor (gratuito).
+1. **Create Skill** → nome `Modo Pesquisa`, idioma **Portuguese (BR)**
+2. Tipo **Other** → modelo **Custom** → hospedagem **Provision your own**
+3. Template **Start from Scratch** → **Create skill**
+4. Copie o **Skill ID** (começa com `amzn1.ask.skill.`): aparece em **Build › Endpoint**, ou na lista de
+   skills em **Copy Skill ID**.
 
-### 3. Crie a skill importando este repositório
+### 3. Publique o Worker no Cloudflare
 
-1. **Create Skill**
-2. Nome: `Modo Pesquisa` · Idioma principal: **Portuguese (BR)**
-3. Tipo / modelo: **Other** → **Custom**
-4. Hospedagem: **Alexa-hosted (Node.js)** · Região: **US East (N. Virginia)**
-5. Na tela de templates, clique em **Import skill** e cole:
-   ```
-   https://github.com/nycollasprobst/alexa-pesquisa.git
-   ```
-6. Aguarde 1 ou 2 minutos até a skill abrir.
+1. Crie a conta grátis em https://dash.cloudflare.com/sign-up
+2. **Workers & Pages** → **Create** → **Start with Hello World** (ou "Create Worker") → nome `modo-pesquisa` → **Deploy**
+3. **Edit code** → apague tudo e cole o conteúdo de
+   [`cloudflare/worker.js`](https://raw.githubusercontent.com/nycollasprobst/alexa-pesquisa/main/cloudflare/worker.js)
+   → **Deploy**
+4. Volte ao Worker → **Settings** → **Variables and Secrets** → **Add**, escolha o tipo **Secret** para cada uma:
 
-### 4. Cole as chaves
+   | Nome | Valor |
+   |---|---|
+   | `GEMINI_API_KEY` | sua chave do Gemini |
+   | `TAVILY_API_KEY` | sua chave da Tavily |
+   | `SKILL_ID` | o Skill ID copiado no passo 2 |
 
-1. Aba **Code** → abra `lambda/config.js`
-2. Cole as chaves entre as aspas:
-   ```js
-   GEMINI_API_KEY: "sua-chave-do-gemini",
-   TAVILY_API_KEY: "tvly-sua-chave",
-   ```
-3. Clique em **Save** e depois em **Deploy** (espere a mensagem de sucesso).
+   → **Deploy**
+5. Copie o endereço do Worker: `https://modo-pesquisa.SEU-NOME.workers.dev`
+   (abrindo no navegador deve aparecer "Modo Pesquisa está no ar.")
 
-### 5. Ative para a sua Echo
+### 4. Ligue a skill ao Worker
 
-1. Aba **Build** → se aparecer, clique em **Build skill** e espere terminar.
-2. Aba **Test** → troque **Off** por **Development**.
-3. Teste digitando ali: `abrir modo pesquisa` e depois `quem descobriu o Brasil`.
+No console da Alexa, dentro da skill:
 
-Pronto: a skill já funciona em todas as Echos da sua conta. Ela fica só para você, sem publicar nada.
+1. **Build › Interaction Model › JSON Editor** → apague tudo e cole o conteúdo de
+   [`skill-package/interactionModels/custom/pt-BR.json`](https://raw.githubusercontent.com/nycollasprobst/alexa-pesquisa/main/skill-package/interactionModels/custom/pt-BR.json)
+   → **Save Model** → **Build Model** (espere terminar)
+2. **Build › Endpoint** → escolha **HTTPS**
+   - **Default Region**: cole o endereço do Worker
+   - Tipo de certificado: **"My development endpoint is a sub-domain of a domain that has a wildcard certificate from a certificate authority"**
+   - **Save Endpoints**
+3. **Test** → troque **Off** por **Development** → digite `abrir modo pesquisa` e depois `quem descobriu o Brasil`
+
+Pronto: funciona em todas as Echos da sua conta, só para você, sem publicar nada.
 
 ---
 
@@ -75,43 +82,33 @@ As perguntas precisam começar com uma destas palavras (é uma regra da Alexa pa
 - **quem, o que, que, qual, quais, como, quando, onde, quanto(s), por que, será que, é verdade que, existe, tem, dá pra, posso**
 - ou **pesquisar / pesquisa / procure / me diga / me fala / me explica / quero saber / e…** + o assunto
 
-Exemplos: "qual a previsão do tempo para amanhã em Curitiba", "pesquisar preço do dólar hoje",
-"me explica o que é taxa Selic", "e quanto custava no ano passado?".
+Para sair: **obrigado**, **tchau**, **parar** ou **não**.
 
-Para sair: **obrigado**, **tchau**, **parar** ou **não** (quando ela perguntar se tem mais alguma pergunta).
+## Ajustes opcionais (Cloudflare › Settings › Variables, tipo texto)
 
-## Ajustes (em `lambda/config.js`)
+| Variável | Valores | Padrão |
+|---|---|---|
+| `BUSCA_WEB` | `auto` (pesquisa só quando a pergunta é sobre algo atual, ou quando você diz "pesquisar…"), `sempre`, `nunca` | `auto` |
+| `TAMANHO_RESPOSTA` | `curta`, `media`, `longa` | `media` |
+| `CONTINUAR_OUVINDO` | `sim`, `nao` | `sim` |
+| `GEMINI_MODELOS` | lista separada por vírgula | `gemini-flash-lite-latest,gemini-3.1-flash-lite,gemini-flash-latest` |
 
-- `BUSCA_WEB`: `"auto"` (padrão: pesquisa na internet só quando a pergunta depende de algo atual, ou quando você diz "pesquisar…"), `"sempre"` ou `"nunca"`
-- `TAMANHO_RESPOSTA`: `"curta"`, `"media"` ou `"longa"`
-- `CONTINUAR_OUVINDO`: `false` para ela encerrar depois de cada resposta
-- `GEMINI_MODELOS`: ordem dos modelos (se um sair do ar, usa o próximo)
-
-Depois de mudar, clique em **Deploy**.
-
-**Trocar o nome de chamada** (ex.: "assistente pesquisa"): aba **Build** → **Invocations** → **Skill Invocation Name**
-→ **Save** → **Build skill**. Use pelo menos duas palavras.
+**Trocar o nome de chamada**: **Build › Invocations › Skill Invocation Name** → **Save** → **Build Model** (use pelo menos duas palavras).
 
 ## Limites dos planos gratuitos
 
-- **Gemini**: limite diário de perguntas por modelo (veja em https://aistudio.google.com/rate-limit). Se um modelo
-  estourar, a skill tenta o próximo da lista.
-- **Tavily**: 1.000 pesquisas por mês. No modo `"auto"` só gasta quando a pergunta é sobre algo atual,
-  então perguntas como "por que o céu é azul" não contam. Se acabar, a skill continua respondendo só com a IA.
-- **Alexa**: espera cerca de 8 segundos pela resposta, por isso as respostas são curtas e diretas.
-- Se a IA falhar, a skill lê o trecho mais relevante encontrado na pesquisa.
+- **Cloudflare Workers**: 100.000 pedidos por dia.
+- **Gemini**: limite diário por modelo (veja em https://aistudio.google.com/rate-limit). Se um esgotar, a skill usa o próximo.
+- **Tavily**: 1.000 pesquisas por mês, gastas só quando a pergunta precisa de informação atual. Se acabar, responde só com a IA.
+- **Alexa**: espera ~8 segundos pela resposta, por isso as respostas são curtas.
 
 ## Problemas
 
-- **"Não consegui uma resposta agora"**: aba **Code** → **CloudWatch Logs** mostra o erro (chave errada, limite atingido…).
-- **A Echo diz que não conhece a skill**: confira se a aba **Test** está em **Development** e se a conta é a mesma da Echo.
-- **Ela não entende a pergunta**: comece com "pesquisar …".
+- **"Não consegui uma resposta agora"**: Cloudflare › seu Worker › **Logs** (ative "Real-time logs") mostra o erro.
+- **A Alexa diz que houve um problema com a skill**: confira o endereço em **Endpoint**, o tipo de certificado e o `SKILL_ID`.
+- **A Echo não conhece a skill**: confira **Test › Development** e se a conta é a mesma da Echo.
 
-## Estrutura
+## Segurança
 
-```
-lambda/index.js        lógica da skill (pesquisa + IA + conversa)
-lambda/config.js       chaves e preferências
-lambda/prefixos.json   palavras de início de pergunta
-skill-package/         manifesto e modelo de voz (pt-BR)
-```
+O Worker só responde a pedidos com o ID da sua skill e com horário recente; pedidos de outras origens são recusados.
+As chaves ficam guardadas como *secrets* no Cloudflare, nunca neste repositório.
