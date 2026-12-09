@@ -12,6 +12,12 @@ module.exports = {
   // Grátis (1.000 pesquisas/mês) em https://app.tavily.com
   TAVILY_API_KEY: "",
 
+  // Quando pesquisar na internet (cada pesquisa gasta 1 das 1.000 grátis do mês):
+  //   "auto"   = só quando a pergunta parece depender de algo atual (hoje, preço, jogo, notícias...)
+  //              ou quando você começa com "pesquisar ..."  ← recomendado
+  //   "sempre" = toda pergunta      "nunca" = só a IA
+  BUSCA_WEB: "auto",
+
   // Modelos tentados em ordem. Se um sair do ar ou estourar o limite, usa o próximo.
   GEMINI_MODELOS: ["gemini-flash-lite-latest", "gemini-3.1-flash-lite", "gemini-flash-latest"],
 

@@ -41,6 +41,17 @@ const transporte = {
 };
 
 // ------------------------------------------------------------------ pesquisa na web
+// Palavras que indicam que a resposta depende de informação atual.
+const ATUAL = /\b(hoje|ontem|amanh[ãa]|agora|atual|atualmente|recente|[uú]ltim[oa]s?|esta semana|essa semana|este m[eê]s|este ano|nesse ano|neste ano|20[2-9]\d|not[ií]cias?|aconteceu|acontecendo|placar|jogo|partida|campeonato|rodada|ganhou|venceu|perdeu|resultado|elei[çc][ãa]o|pre[çc]o|cota[çc][ãa]o|d[oó]lar|euro|bitcoin|a[çc][õo]es|bolsa|previs[ãa]o|tempo em|clima em|temperatura|chover|chuva|lan[çc]amento|lan[çc]ou|estreia|estreou|morreu|faleceu|presidente|ministro|prefeito|governador|ceo|aberto|funciona hoje|hor[aá]rio|tr[aâ]nsito|show|filme em cartaz|quanto custa|onde comprar)\b/i;
+
+function precisaPesquisar(pergunta, forcar) {
+  if (!config.TAVILY_API_KEY) return false;
+  const modo = config.BUSCA_WEB || 'auto';
+  if (modo === 'nunca') return false;
+  if (modo === 'sempre' || forcar) return true;
+  return ATUAL.test(pergunta);
+}
+
 async function pesquisarWeb(pergunta) {
   if (!config.TAVILY_API_KEY) return null;
   try {
@@ -186,8 +197,14 @@ const PerguntaHandler = {
     const sessao = h.attributesManager.getSessionAttributes();
     const historico = sessao.historico || [];
 
+    // "pesquisar ..." sempre busca na web; as outras perguntas só quando parecem depender de algo atual.
+    const forcar = Alexa.getIntentName(h.requestEnvelope) === 'PesquisaIntent';
+    const usarWeb = precisaPesquisar(pergunta, forcar);
     // Avisa ("Deixa eu ver") enquanto pesquisa, em paralelo.
-    const [, resultados] = await Promise.all([avisarQueEstaPesquisando(h), pesquisarWeb(pergunta)]);
+    const [, resultados] = await Promise.all([
+      avisarQueEstaPesquisando(h),
+      usarWeb ? pesquisarWeb(pergunta) : Promise.resolve(null),
+    ]);
 
     let resposta;
     try {
@@ -277,4 +294,4 @@ exports.handler = Alexa.SkillBuilders.custom()
   .lambda();
 
 // Para testes locais
-exports._interno = { transporte, montarPergunta, paraFala, perguntarIA, pesquisarWeb, config };
+exports._interno = { transporte, montarPergunta, paraFala, perguntarIA, pesquisarWeb, precisaPesquisar, config };

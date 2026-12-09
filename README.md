@@ -82,6 +82,7 @@ Para sair: **obrigado**, **tchau**, **parar** ou **não** (quando ela perguntar 
 
 ## Ajustes (em `lambda/config.js`)
 
+- `BUSCA_WEB`: `"auto"` (padrão: pesquisa na internet só quando a pergunta depende de algo atual, ou quando você diz "pesquisar…"), `"sempre"` ou `"nunca"`
 - `TAMANHO_RESPOSTA`: `"curta"`, `"media"` ou `"longa"`
 - `CONTINUAR_OUVINDO`: `false` para ela encerrar depois de cada resposta
 - `GEMINI_MODELOS`: ordem dos modelos (se um sair do ar, usa o próximo)
@@ -95,7 +96,8 @@ Depois de mudar, clique em **Deploy**.
 
 - **Gemini**: limite diário de perguntas por modelo (veja em https://aistudio.google.com/rate-limit). Se um modelo
   estourar, a skill tenta o próximo da lista.
-- **Tavily**: 1.000 pesquisas por mês (cerca de 33 por dia).
+- **Tavily**: 1.000 pesquisas por mês. No modo `"auto"` só gasta quando a pergunta é sobre algo atual,
+  então perguntas como "por que o céu é azul" não contam. Se acabar, a skill continua respondendo só com a IA.
 - **Alexa**: espera cerca de 8 segundos pela resposta, por isso as respostas são curtas e diretas.
 - Se a IA falhar, a skill lê o trecho mais relevante encontrado na pesquisa.
 
