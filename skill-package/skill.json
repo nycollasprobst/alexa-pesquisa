@@ -3,13 +3,13 @@
     "publishingInformation": {
       "locales": {
         "pt-BR": {
-          "name": "Modo Pesquisa",
+          "name": "Modo Conversa",
           "summary": "Pergunte qualquer coisa: a resposta vem de uma IA com pesquisa na internet.",
           "description": "Skill pessoal. Faça perguntas livres e receba respostas curtas, geradas por IA (Gemini) com resultados de pesquisa na web (Tavily). Hospedada no Cloudflare Workers.",
           "examplePhrases": [
-            "Alexa, abrir modo pesquisa",
-            "Alexa, pergunta pro modo pesquisa quem ganhou o último jogo do Brasil",
-            "Alexa, pede pro modo pesquisa me explicar o que é inflação"
+            "Alexa, abrir modo conversa",
+            "Alexa, pergunta pro modo conversa quem ganhou o último jogo do Brasil",
+            "Alexa, pede pro modo conversa me explicar o que é inflação"
           ],
           "keywords": [
             "pesquisa",

@@ -1,20 +1,23 @@
-# Modo Pesquisa: skill da Alexa com IA
+# Modo Conversa: skill da Alexa com IA
 
-Pergunte qualquer coisa para a Echo, por voz. Quando a pergunta é sobre algo atual, a skill pesquisa na
-internet (Tavily), e uma IA (Google Gemini) responde em português falado.
-Tudo gratuito, hospedado no **Cloudflare Workers** (sem cartão de crédito).
+Converse com a Echo como numa conversa com IA: você fala livremente, ela responde, lembra do que foi dito
+e, quando o assunto é algo atual, pesquisa na internet (Tavily).
+IA: **Groq** (rápida, principal) com **Google Gemini** de reserva. Tudo gratuito, hospedado no
+**Cloudflare Workers** (sem cartão de crédito).
 
 ```
-Você:   Alexa, abrir modo pesquisa
-Alexa:  Modo pesquisa. Pode perguntar.
-Você:   Quem ganhou o jogo do Flamengo ontem?
-Alexa:  Deixa eu ver… (resposta)
-Você:   E quem fez os gols?          ← sem dizer "Alexa"; ela lembra do contexto
+Você:   Alexa, abrir modo conversa
+Alexa:  Oi! Pode falar.
+Você:   Estou pensando em viajar no fim do ano, mas não sei pra onde.
+Alexa:  (sugestões…) Você prefere praia ou serra?
+Você:   Praia, e não muito caro.         ← sem dizer "Alexa"; ela lembra do contexto
 Alexa:  (resposta)
+Você:   Qual a previsão do tempo pra Salvador amanhã?   ← pesquisa na internet
+Alexa:  Deixa eu ver… (resposta)
 Você:   Obrigado.
 ```
 
-Também funciona numa frase só: **"Alexa, pergunta pro modo pesquisa como funciona a inflação"**.
+Também funciona numa frase só: **"Alexa, pergunta pro modo conversa como funciona a inflação"**.
 
 > Por que Cloudflare? Desde 8/12/2026 a Amazon não permite mais criar skills "Alexa-hosted".
 
@@ -26,14 +29,15 @@ Também funciona numa frase só: **"Alexa, pergunta pro modo pesquisa como funci
 
 | Serviço | Para quê | Onde |
 |---|---|---|
-| Google Gemini (**obrigatória**) | A IA que responde | https://aistudio.google.com/apikey → **Create API key** |
+| Groq (recomendada) | IA principal, rápida | https://console.groq.com/keys → **Create API Key** |
+| Google Gemini (recomendada) | IA de reserva | https://aistudio.google.com/apikey → **Create API key** |
 | Tavily (recomendada) | Pesquisa na internet em tempo real | https://app.tavily.com → crie a conta → copie a chave `tvly-…` |
 
 ### 2. Crie a skill no console da Alexa
 
 Em https://developer.amazon.com/alexa/console/ask (com a **mesma conta Amazon da Echo**):
 
-1. **Create Skill** → nome `Modo Pesquisa`, idioma **Portuguese (BR)**
+1. **Create Skill** → nome `Modo Conversa`, idioma **Portuguese (BR)**
 2. Tipo **Other** → modelo **Custom** → hospedagem **Provision your own**
 3. Template **Start from Scratch** → **Create skill**
 4. Copie o **Skill ID** (começa com `amzn1.ask.skill.`): aparece em **Build › Endpoint**, ou na lista de
@@ -50,13 +54,14 @@ Em https://developer.amazon.com/alexa/console/ask (com a **mesma conta Amazon da
 
    | Nome | Valor |
    |---|---|
+   | `GROQ_API_KEY` | sua chave da Groq |
    | `GEMINI_API_KEY` | sua chave do Gemini |
    | `TAVILY_API_KEY` | sua chave da Tavily |
    | `SKILL_ID` | o Skill ID copiado no passo 2 |
 
    → **Deploy**
 5. Copie o endereço do Worker: `https://modo-pesquisa.SEU-NOME.workers.dev`
-   (abrindo no navegador deve aparecer "Modo Pesquisa está no ar.")
+   (abrindo no navegador deve aparecer "Modo Conversa está no ar.")
 
 ### 4. Ligue a skill ao Worker
 
@@ -69,20 +74,20 @@ No console da Alexa, dentro da skill:
    - **Default Region**: cole o endereço do Worker
    - Tipo de certificado: **"My development endpoint is a sub-domain of a domain that has a wildcard certificate from a certificate authority"**
    - **Save Endpoints**
-3. **Test** → troque **Off** por **Development** → digite `abrir modo pesquisa` e depois `quem descobriu o Brasil`
+3. **Test** → troque **Off** por **Development**, e teste na Echo: **"Alexa, abrir modo conversa"**
 
 Pronto: funciona em todas as Echos da sua conta, só para você, sem publicar nada.
 
 ---
 
-## Como perguntar
+## Como conversar
 
-As perguntas precisam começar com uma destas palavras (é uma regra da Alexa para frases livres):
+Depois de "Alexa, abrir modo conversa", fale normalmente. Ela continua ouvindo depois de cada resposta,
+então você não precisa repetir "Alexa". Responder "sim" ou "não" a uma pergunta dela também funciona.
 
-- **quem, o que, que, qual, quais, como, quando, onde, quanto(s), por que, será que, é verdade que, existe, tem, dá pra, posso**
-- ou **pesquisar / pesquisa / procure / me diga / me fala / me explica / quero saber / e…** + o assunto
+Se ela não entender uma frase, comece com **"pesquisar…"**, **"me explica…"** ou com quem, o que, como, quando, onde.
 
-Para sair: **obrigado**, **tchau**, **parar** ou **não**.
+Para sair: **obrigado**, **tchau** ou **parar**.
 
 ## Ajustes opcionais (Cloudflare › Settings › Variables, tipo texto)
 
@@ -91,6 +96,7 @@ Para sair: **obrigado**, **tchau**, **parar** ou **não**.
 | `BUSCA_WEB` | `auto` (pesquisa só quando a pergunta é sobre algo atual, ou quando você diz "pesquisar…"), `sempre`, `nunca` | `auto` |
 | `TAMANHO_RESPOSTA` | `curta`, `media`, `longa` | `media` |
 | `CONTINUAR_OUVINDO` | `sim`, `nao` | `sim` |
+| `GROQ_MODELOS` | lista separada por vírgula | `openai/gpt-oss-120b,qwen/qwen3.8-27b,openai/gpt-oss-20b` |
 | `GEMINI_MODELOS` | lista separada por vírgula | `gemini-flash-lite-latest,gemini-3.1-flash-lite,gemini-flash-latest` |
 
 **Trocar o nome de chamada**: **Build › Invocations › Skill Invocation Name** → **Save** → **Build Model** (use pelo menos duas palavras).
@@ -98,6 +104,7 @@ Para sair: **obrigado**, **tchau**, **parar** ou **não**.
 ## Limites dos planos gratuitos
 
 - **Cloudflare Workers**: 100.000 pedidos por dia.
+- **Groq**: limite diário por modelo (veja em https://console.groq.com/settings/limits). Se um esgotar, usa o próximo e depois o Gemini.
 - **Gemini**: limite diário por modelo (veja em https://aistudio.google.com/rate-limit). Se um esgotar, a skill usa o próximo.
 - **Tavily**: 1.000 pesquisas por mês, gastas só quando a pergunta precisa de informação atual. Se acabar, responde só com a IA.
 - **Alexa**: espera ~8 segundos pela resposta, por isso as respostas são curtas.

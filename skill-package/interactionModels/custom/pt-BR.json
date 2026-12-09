@@ -1,8 +1,20 @@
 {
   "interactionModel": {
     "languageModel": {
-      "invocationName": "modo pesquisa",
+      "invocationName": "modo conversa",
       "intents": [
+        {
+          "name": "ConversaIntent",
+          "slots": [
+            {
+              "name": "texto",
+              "type": "TEXTO_LIVRE"
+            }
+          ],
+          "samples": [
+            "{texto}"
+          ]
+        },
         {
           "name": "PesquisaIntent",
           "slots": [
@@ -360,7 +372,343 @@
           "samples": []
         }
       ],
-      "types": []
+      "types": [
+        {
+          "name": "TEXTO_LIVRE",
+          "values": [
+            {
+              "name": {
+                "value": "eu estava pensando em viajar no fim do ano"
+              }
+            },
+            {
+              "name": {
+                "value": "me conta uma curiosidade"
+              }
+            },
+            {
+              "name": {
+                "value": "acho que vou fazer um bolo hoje"
+              }
+            },
+            {
+              "name": {
+                "value": "o que você acha disso"
+              }
+            },
+            {
+              "name": {
+                "value": "me ajuda a decidir o que jantar"
+              }
+            },
+            {
+              "name": {
+                "value": "estou cansado hoje"
+              }
+            },
+            {
+              "name": {
+                "value": "conta uma piada"
+              }
+            },
+            {
+              "name": {
+                "value": "explica de um jeito mais simples"
+              }
+            },
+            {
+              "name": {
+                "value": "fala mais sobre isso"
+              }
+            },
+            {
+              "name": {
+                "value": "não entendi"
+              }
+            },
+            {
+              "name": {
+                "value": "pode repetir a última parte"
+              }
+            },
+            {
+              "name": {
+                "value": "e se fosse no verão"
+              }
+            },
+            {
+              "name": {
+                "value": "qual a diferença entre os dois"
+              }
+            },
+            {
+              "name": {
+                "value": "me dá um exemplo"
+              }
+            },
+            {
+              "name": {
+                "value": "resume pra mim"
+              }
+            },
+            {
+              "name": {
+                "value": "tenho uma reunião amanhã e estou nervoso"
+              }
+            },
+            {
+              "name": {
+                "value": "sugere um filme pra assistir hoje"
+              }
+            },
+            {
+              "name": {
+                "value": "como eu faço arroz soltinho"
+              }
+            },
+            {
+              "name": {
+                "value": "estou aprendendo inglês"
+              }
+            },
+            {
+              "name": {
+                "value": "quero começar a correr"
+              }
+            },
+            {
+              "name": {
+                "value": "meu cachorro não para de latir"
+              }
+            },
+            {
+              "name": {
+                "value": "vale a pena comprar um carro elétrico"
+              }
+            },
+            {
+              "name": {
+                "value": "me ajuda a escrever uma mensagem de aniversário"
+              }
+            },
+            {
+              "name": {
+                "value": "traduz bom dia para o japonês"
+              }
+            },
+            {
+              "name": {
+                "value": "quanto é vinte por cento de cento e cinquenta"
+              }
+            },
+            {
+              "name": {
+                "value": "me conta a história do império romano"
+              }
+            },
+            {
+              "name": {
+                "value": "qual livro você recomenda"
+              }
+            },
+            {
+              "name": {
+                "value": "tô pensando em mudar de emprego"
+              }
+            },
+            {
+              "name": {
+                "value": "fala sobre buracos negros"
+              }
+            },
+            {
+              "name": {
+                "value": "isso é verdade mesmo"
+              }
+            },
+            {
+              "name": {
+                "value": "e depois o que aconteceu"
+              }
+            },
+            {
+              "name": {
+                "value": "concordo com você"
+              }
+            },
+            {
+              "name": {
+                "value": "discordo"
+              }
+            },
+            {
+              "name": {
+                "value": "faz sentido"
+              }
+            },
+            {
+              "name": {
+                "value": "interessante"
+              }
+            },
+            {
+              "name": {
+                "value": "me surpreende"
+              }
+            },
+            {
+              "name": {
+                "value": "muito bom"
+              }
+            },
+            {
+              "name": {
+                "value": "pode continuar"
+              }
+            },
+            {
+              "name": {
+                "value": "outra opção"
+              }
+            },
+            {
+              "name": {
+                "value": "e a segunda opção"
+              }
+            },
+            {
+              "name": {
+                "value": "prefiro algo mais barato"
+              }
+            },
+            {
+              "name": {
+                "value": "tem algo mais rápido"
+              }
+            },
+            {
+              "name": {
+                "value": "é perigoso"
+              }
+            },
+            {
+              "name": {
+                "value": "quanto tempo leva"
+              }
+            },
+            {
+              "name": {
+                "value": "dá pra fazer em casa"
+              }
+            },
+            {
+              "name": {
+                "value": "precisa de muito dinheiro"
+              }
+            },
+            {
+              "name": {
+                "value": "que horas são em tóquio"
+              }
+            },
+            {
+              "name": {
+                "value": "como funciona a bolsa de valores"
+              }
+            },
+            {
+              "name": {
+                "value": "o que é inteligência artificial"
+              }
+            },
+            {
+              "name": {
+                "value": "me explica como funciona o motor de um carro"
+              }
+            },
+            {
+              "name": {
+                "value": "receita de feijoada"
+              }
+            },
+            {
+              "name": {
+                "value": "quais os benefícios de dormir bem"
+              }
+            },
+            {
+              "name": {
+                "value": "como melhorar minha concentração"
+              }
+            },
+            {
+              "name": {
+                "value": "me dá uma dica de presente para minha mãe"
+              }
+            },
+            {
+              "name": {
+                "value": "planeja um roteiro de três dias no rio"
+              }
+            },
+            {
+              "name": {
+                "value": "fala uma frase motivacional"
+              }
+            },
+            {
+              "name": {
+                "value": "inventa uma história curta"
+              }
+            },
+            {
+              "name": {
+                "value": "o que eu posso cozinhar com ovo e batata"
+              }
+            },
+            {
+              "name": {
+                "value": "explica a teoria da relatividade"
+              }
+            },
+            {
+              "name": {
+                "value": "quem foi o maior jogador de futebol"
+              }
+            },
+            {
+              "name": {
+                "value": "por que o mar é salgado"
+              }
+            },
+            {
+              "name": {
+                "value": "conversa comigo"
+              }
+            },
+            {
+              "name": {
+                "value": "bom dia"
+              }
+            },
+            {
+              "name": {
+                "value": "boa noite"
+              }
+            },
+            {
+              "name": {
+                "value": "tudo bem"
+              }
+            },
+            {
+              "name": {
+                "value": "como você está"
+              }
+            }
+          ]
+        }
+      ]
     }
   }
 }
