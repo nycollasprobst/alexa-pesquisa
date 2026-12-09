@@ -5,7 +5,7 @@
         "pt-BR": {
           "name": "Modo Pesquisa",
           "summary": "Pergunte qualquer coisa: a resposta vem de uma IA com pesquisa na internet.",
-          "description": "Skill pessoal. Faça perguntas livres e receba respostas curtas, geradas por IA (Gemini) com resultados de pesquisa na web (Tavily).",
+          "description": "Skill pessoal. Faça perguntas livres e receba respostas curtas, geradas por IA (Gemini) com resultados de pesquisa na web (Tavily). Hospedada no Cloudflare Workers.",
           "examplePhrases": [
             "Alexa, abrir modo pesquisa",
             "Alexa, pergunta pro modo pesquisa quem ganhou o último jogo do Brasil",
